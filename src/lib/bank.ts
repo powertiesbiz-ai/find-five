@@ -32,8 +32,9 @@
  *
  * Categories: "business" (themes a small-business owner lives),
  * "general" (everyday life), "seasonal" (holiday sets, deliberately
- * obvious and fun, dealt as Easy days inside their window —
- * seasonal sets take dealing priority in-window).
+ * obvious and fun. Each seasonal set deals on exactly one day a
+ * year, its designated day inside its window; every other day
+ * deals the normal rotation).
  *
  * No em dashes anywhere in bank copy (Keith's standing rule).
  */
@@ -56,9 +57,11 @@ export interface WordSet {
   season: number;
   /**
    * Seasonal sets only: the dealing window as MM-DD bounds in the
-   * same calendar year, inclusive both ends. Windows recur yearly.
+   * same calendar year, inclusive both ends, plus `day`: the one
+   * MM-DD inside the window on which this set deals each year.
+   * Windows recur yearly.
    */
-  window?: { start: string; end: string; label: string };
+  window?: { start: string; end: string; day: string; label: string };
 }
 
 /** The bank year currently being dealt. Flip this (data only) when a
@@ -807,7 +810,7 @@ export const WORD_BANK: readonly WordSet[] = [
     words: ["Presents", "Bicycle", "Train", "Puzzle", "Skates"],
     decoys: ["Under a birthday tree", "In Santa's workshop", "In a toy store window"],
     tier: "easy", category: "seasonal", tags: ["holiday", "christmas"], season: 2026,
-    window: { start: "12-24", end: "12-26", label: "Christmas" },
+    window: { start: "12-24", end: "12-26", day: "12-25", label: "Christmas" },
   },
   {
     id: "sea-christmas-table",
@@ -815,7 +818,7 @@ export const WORD_BANK: readonly WordSet[] = [
     words: ["Turkey", "Gravy", "Rolls", "Pie", "Eggnog"],
     decoys: ["On a Sunday dinner table", "On a wedding buffet", "In a bakery window"],
     tier: "easy", category: "seasonal", tags: ["holiday", "christmas"], season: 2026,
-    window: { start: "12-24", end: "12-26", label: "Christmas" },
+    window: { start: "12-24", end: "12-26", day: "12-26", label: "Christmas" },
   },
   {
     id: "sea-christmas-hanging",
@@ -823,7 +826,7 @@ export const WORD_BANK: readonly WordSet[] = [
     words: ["Stocking", "Wreath", "Lights", "Tinsel", "Garland"],
     decoys: ["Hanging at a birthday", "Hanging in a classroom", "Hanging at a wedding"],
     tier: "easy", category: "seasonal", tags: ["holiday", "christmas"], season: 2026,
-    window: { start: "12-24", end: "12-26", label: "Christmas" },
+    window: { start: "12-24", end: "12-26", day: "12-24", label: "Christmas" },
   },
   {
     id: "sea-thanksgiving-table",
@@ -831,7 +834,7 @@ export const WORD_BANK: readonly WordSet[] = [
     words: ["Stuffing", "Potatoes", "Pumpkin", "Gravy", "Turkey"],
     decoys: ["On a harvest table", "On a potluck table", "On a diner counter"],
     tier: "easy", category: "seasonal", tags: ["holiday", "thanksgiving"], season: 2026,
-    window: { start: "11-25", end: "11-28", label: "Thanksgiving" },
+    window: { start: "11-25", end: "11-28", day: "11-26", label: "Thanksgiving" },
   },
   {
     id: "sea-thanksgiving-day",
@@ -839,7 +842,7 @@ export const WORD_BANK: readonly WordSet[] = [
     words: ["Parade", "Football", "Couch", "Nap", "Family"],
     decoys: ["A lazy Sunday at home", "A snow day at home", "A birthday at home"],
     tier: "easy", category: "seasonal", tags: ["holiday", "thanksgiving"], season: 2026,
-    window: { start: "11-25", end: "11-28", label: "Thanksgiving" },
+    window: { start: "11-25", end: "11-28", day: "11-27", label: "Thanksgiving" },
   },
   {
     id: "sea-july-fourth",
@@ -847,7 +850,7 @@ export const WORD_BANK: readonly WordSet[] = [
     words: ["Parade", "Flags", "Picnic", "Cookout", "Anthem"],
     decoys: ["On New Year's Eve", "At a town fair", "At a stadium game"],
     tier: "easy", category: "seasonal", tags: ["holiday", "independence day"], season: 2026,
-    window: { start: "07-03", end: "07-05", label: "Independence Day" },
+    window: { start: "07-03", end: "07-05", day: "07-04", label: "Independence Day" },
   },
   {
     id: "sea-july-cookout",
@@ -855,7 +858,7 @@ export const WORD_BANK: readonly WordSet[] = [
     words: ["Burgers", "Peaches", "Lemonade", "Lanterns", "Corn"],
     decoys: ["At a Labor Day cookout", "At a pool party", "At a church picnic"],
     tier: "easy", category: "seasonal", tags: ["holiday", "independence day"], season: 2026,
-    window: { start: "07-03", end: "07-05", label: "Independence Day" },
+    window: { start: "07-03", end: "07-05", day: "07-05", label: "Independence Day" },
   },
   {
     id: "sea-halloween-night",
@@ -863,7 +866,7 @@ export const WORD_BANK: readonly WordSet[] = [
     words: ["Costumes", "Candy", "Pumpkin", "Ghost", "Witch"],
     decoys: ["On a full moon night", "At a costume party", "At a school carnival"],
     tier: "easy", category: "seasonal", tags: ["holiday", "halloween"], season: 2026,
-    window: { start: "10-30", end: "10-31", label: "Halloween" },
+    window: { start: "10-30", end: "10-31", day: "10-31", label: "Halloween" },
   },
   {
     id: "sea-halloween-yard",
@@ -871,7 +874,7 @@ export const WORD_BANK: readonly WordSet[] = [
     words: ["Pumpkins", "Spiders", "Webs", "Skeleton", "Fog"],
     decoys: ["In a haunted corn maze", "In a horror movie set", "In an old cemetery"],
     tier: "easy", category: "seasonal", tags: ["holiday", "halloween"], season: 2026,
-    window: { start: "10-30", end: "10-31", label: "Halloween" },
+    window: { start: "10-30", end: "10-31", day: "10-30", label: "Halloween" },
   },
   {
     id: "sea-valentines",
@@ -879,7 +882,7 @@ export const WORD_BANK: readonly WordSet[] = [
     words: ["Roses", "Cards", "Candies", "Dinner", "Hearts"],
     decoys: ["On an anniversary", "On a first date", "On Mother's Day"],
     tier: "easy", category: "seasonal", tags: ["holiday", "valentines"], season: 2026,
-    window: { start: "02-13", end: "02-14", label: "Valentine's Day" },
+    window: { start: "02-13", end: "02-14", day: "02-14", label: "Valentine's Day" },
   },
   {
     id: "sea-new-year-eve",
@@ -887,7 +890,7 @@ export const WORD_BANK: readonly WordSet[] = [
     words: ["Cheers", "Toast", "Confetti", "Balloons", "Midnight"],
     decoys: ["At a wedding reception", "At a birthday bash", "At a graduation party"],
     tier: "easy", category: "seasonal", tags: ["holiday", "new year"], season: 2026,
-    window: { start: "01-01", end: "01-02", label: "New Year" },
+    window: { start: "01-01", end: "01-02", day: "01-01", label: "New Year" },
   },
   {
     id: "sea-new-year-day",
@@ -895,7 +898,7 @@ export const WORD_BANK: readonly WordSet[] = [
     words: ["Calendar", "Brunch", "Parade", "Football", "Greens"],
     decoys: ["On a January Monday", "On a day off", "On a fresh start"],
     tier: "easy", category: "seasonal", tags: ["holiday", "new year"], season: 2026,
-    window: { start: "01-01", end: "01-02", label: "New Year" },
+    window: { start: "01-01", end: "01-02", day: "01-02", label: "New Year" },
   },
   {
     id: "sea-tax-time",
@@ -903,7 +906,7 @@ export const WORD_BANK: readonly WordSet[] = [
     words: ["Refund", "Forms", "Receipts", "Deadline", "Filing"],
     decoys: ["At audit time", "At budget time", "At payroll time"],
     tier: "easy", category: "seasonal", tags: ["holiday", "tax day"], season: 2026,
-    window: { start: "04-13", end: "04-15", label: "Tax Day" },
+    window: { start: "04-13", end: "04-15", day: "04-15", label: "Tax Day" },
   },
   {
     id: "sea-mothers-day",
@@ -911,7 +914,7 @@ export const WORD_BANK: readonly WordSet[] = [
     words: ["Flowers", "Brunch", "Card", "Perfume", "Pancakes"],
     decoys: ["For a birthday", "For an anniversary", "For a thank you"],
     tier: "easy", category: "seasonal", tags: ["holiday", "mothers day"], season: 2026,
-    window: { start: "05-09", end: "05-10", label: "Mother's Day" },
+    window: { start: "05-09", end: "05-10", day: "05-10", label: "Mother's Day" },
   },
   {
     id: "sea-fathers-day",
@@ -919,7 +922,7 @@ export const WORD_BANK: readonly WordSet[] = [
     words: ["Tie", "Golf", "Tools", "Grill", "Fishing"],
     decoys: ["For a retirement", "For a promotion", "For a housewarming"],
     tier: "easy", category: "seasonal", tags: ["holiday", "fathers day"], season: 2026,
-    window: { start: "06-20", end: "06-21", label: "Father's Day" },
+    window: { start: "06-20", end: "06-21", day: "06-21", label: "Father's Day" },
   },
   {
     id: "sea-backpack",
@@ -927,7 +930,7 @@ export const WORD_BANK: readonly WordSet[] = [
     words: ["Pencils", "Notebook", "Eraser", "Ruler", "Glue"],
     decoys: ["In a new tote bag", "In a new gym bag", "In a new briefcase"],
     tier: "easy", category: "seasonal", tags: ["holiday", "back to school"], season: 2026,
-    window: { start: "08-24", end: "09-01", label: "Back to School" },
+    window: { start: "08-24", end: "09-01", day: "08-24", label: "Back to School" },
   },
   {
     id: "sea-first-day",
@@ -935,7 +938,7 @@ export const WORD_BANK: readonly WordSet[] = [
     words: ["Teacher", "Desk", "Lunchbox", "Bus", "Schedule"],
     decoys: ["On the first day of camp", "On the first day of work", "On picture day"],
     tier: "easy", category: "seasonal", tags: ["holiday", "back to school"], season: 2026,
-    window: { start: "08-24", end: "09-01", label: "Back to School" },
+    window: { start: "08-24", end: "09-01", day: "08-25", label: "Back to School" },
   },
   {
     id: "sea-labor-day",
@@ -943,6 +946,6 @@ export const WORD_BANK: readonly WordSet[] = [
     words: ["Cookout", "Beach", "Parade", "Sale", "Weekend"],
     decoys: ["On Memorial Day weekend", "On a summer weekend", "On a long weekend"],
     tier: "easy", category: "seasonal", tags: ["holiday", "labor day"], season: 2026,
-    window: { start: "09-05", end: "09-07", label: "Labor Day" },
+    window: { start: "09-05", end: "09-07", day: "09-07", label: "Labor Day" },
   },
 ];
