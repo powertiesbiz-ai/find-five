@@ -1,0 +1,396 @@
+/* Find Five: PowerTies palette, mobile-first, big tap targets. */
+:root {
+  --paper: #fafafa;
+  --ink: #121110;
+  --red: #b3222a;
+  --crimson: #7a0f14;
+  --line: #e3e0da;
+  --card: #ffffff;
+  --muted: #5c5852;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.ff-shell {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 20px 16px 40px;
+}
+
+.ff-header {
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.ff-eyebrow {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--red);
+  font-weight: 700;
+}
+
+.ff-title {
+  margin: 4px 0 2px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 34px;
+  line-height: 1.1;
+}
+
+.ff-date {
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.ff-tier {
+  margin: 0 0 12px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--crimson);
+}
+
+.ff-stats {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ff-stat {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.ff-stat strong {
+  color: var(--ink);
+  margin-left: 4px;
+}
+
+.ff-intro {
+  font-size: 16px;
+  line-height: 1.5;
+  text-align: center;
+  margin: 14px 4px 18px;
+}
+
+.ff-banner {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--ink);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+}
+
+.ff-banner h2 {
+  margin: 0 0 4px;
+  font-size: 20px;
+}
+
+.ff-banner p {
+  margin: 0 0 6px;
+  line-height: 1.5;
+}
+
+.ff-banner-win {
+  border-left-color: var(--red);
+}
+
+.ff-banner-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+/* Once-per-day lockout: the countdown is the headline of the panel. */
+.ff-banner .ff-countdown {
+  margin: 10px 0 2px;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+/* The explore affordance: a real button at the END of the game
+   (results screen, locked panel), never a text link up top or
+   mid-panel. It is an anchor wearing the .ff-btn button styling. */
+.ff-explore {
+  margin-top: 14px;
+}
+
+a.ff-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  text-decoration: none;
+}
+
+.ff-hub-link {
+  color: var(--red);
+  font-weight: 700;
+}
+
+.ff-door {
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  font-size: 14px;
+}
+
+/* The letter grid. Cells are square buttons; the grid never scrolls
+   sideways on a phone. Dragging a selection must not scroll the
+   page, so touch-action is off inside the board. */
+.ff-board {
+  display: grid;
+  gap: 3px;
+  margin: 0 auto 14px;
+  max-width: 520px;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.ff-cell {
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--card);
+  color: var(--ink);
+  font-weight: 700;
+  line-height: 1;
+  padding: 0;
+  cursor: pointer;
+}
+
+.ff-cell-preview {
+  background: #fdf0f0;
+  border-color: var(--red);
+  color: var(--crimson);
+}
+
+.ff-cell-found {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+}
+
+.ff-cell-revealed {
+  background: var(--crimson);
+  border-color: var(--crimson);
+  color: #fff;
+}
+
+/* The blank rows: each shows one word's length until it is found. */
+.ff-blanks {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.ff-blank {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  border-radius: 12px;
+  padding: 10px 14px;
+  min-height: 48px;
+}
+
+.ff-blank-open {
+  border: 2px dashed var(--line);
+  background: transparent;
+  color: var(--muted);
+}
+
+.ff-blank-found {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.ff-blank-word {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.25;
+}
+
+.ff-blank-slots {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  line-height: 1.25;
+}
+
+.ff-blank-tag {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.7;
+  white-space: nowrap;
+  margin-left: auto;
+}
+
+.ff-progress {
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0 0 6px;
+}
+
+.ff-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.ff-btn {
+  flex: 1;
+  min-height: 48px;
+  border-radius: 10px;
+  border: 1px solid var(--ink);
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 10px 14px;
+}
+
+/* The reveal hatch is deliberately quiet: plain, small, easy to miss
+   until a player goes looking for it. */
+.ff-btn-quiet {
+  flex: 0 1 auto;
+  min-height: 40px;
+  border-color: var(--line);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 12px;
+}
+
+.ff-btn-primary {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+}
+
+.ff-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.ff-options {
+  margin-top: 18px;
+}
+
+.ff-options-label {
+  text-align: center;
+  font-weight: 700;
+  margin: 0 0 10px;
+}
+
+.ff-options-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.ff-option {
+  min-height: 56px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+  cursor: pointer;
+  text-align: center;
+  transition:
+    border-color 0.12s ease,
+    background 0.12s ease;
+}
+
+.ff-option:active {
+  transform: scale(0.99);
+}
+
+.ff-option-static {
+  cursor: default;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ff-option-right {
+  border-color: var(--red);
+  background: #fdf0f0;
+  box-shadow: inset 0 0 0 1px var(--red);
+}
+
+.ff-option-wrong {
+  opacity: 0.45;
+  text-decoration: line-through;
+  cursor: default;
+}
+
+.ff-note {
+  margin: 10px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+  white-space: pre-wrap;
+}
+
+.ff-note-center {
+  text-align: center;
+}
+
+.ff-footer {
+  margin-top: 28px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.ff-footer p {
+  margin: 4px 0;
+}
+
+.ff-footer-brand {
+  font-size: 13px;
+}
+
+@media (max-width: 380px) {
+  .ff-options-grid {
+    grid-template-columns: 1fr;
+  }
+}
