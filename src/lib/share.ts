@@ -6,7 +6,10 @@
 import { shortDate } from "./dates";
 import { tierWord, type Tier } from "./game";
 
-export const APP_URL = "https://find-five.vercel.app";
+// The plain find-five.vercel.app subdomain was already taken by
+// another Vercel team, so the game's canonical address is the
+// powerties-prefixed variant (same situation as The Common Thread).
+export const APP_URL = "https://powerties-find-five.vercel.app";
 
 export function buildShareText(args: {
   dateKey: string;

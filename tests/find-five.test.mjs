@@ -615,11 +615,11 @@ check("share: the exact published formats, first try and N tries", () => {
   assert.equal(tierWord("easy"), "Easy");
   assert.equal(
     buildShareText({ dateKey: "2026-11-28", themeTries: 1, streak: 2, tier: "standard" }),
-    "Find Five · Nov 28 (Standard) — found all 5, theme first try · Streak: 2\\nPlay today's game: https://find-five.vercel.app",
+    "Find Five · Nov 28 (Standard) — found all 5, theme first try · Streak: 2\\nPlay today's game: https://powerties-find-five.vercel.app",
   );
   assert.equal(
     buildShareText({ dateKey: "2026-12-25", themeTries: 3, streak: 5, tier: "easy" }),
-    "Find Five · Dec 25 (Easy) — found all 5, theme in 3 tries · Streak: 5\\nPlay today's game: https://find-five.vercel.app",
+    "Find Five · Dec 25 (Easy) — found all 5, theme in 3 tries · Streak: 5\\nPlay today's game: https://powerties-find-five.vercel.app",
   );
 });
 
